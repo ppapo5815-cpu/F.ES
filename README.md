@@ -1,6 +1,6 @@
 -- ============================================
--- 🔥 DEADPOOL-DEV 1.0 | COMPLETO + VOLANTE V41 + SNAP CAR ESTABLE + LINE YINYANG + FOV HEX RGB
--- 1-Inicio | 2-Aimbot | 3-Visuales | 4-Character | 5-Vehicle | 6-Shop | 7-Configuracion
+-- 🔥 TONI STARCK 1.0 | COMPLETO + SILENT AIM FIXED + VOLANTE V41 + SNAP CAR ESTABLE + LINE DORADA/ROJA FLUIDA + FOV HEX RGB
+-- 1-Aimbot | 2-Visuales | 3-Character | 4-Vehicle | 5-Shop | 6-Configuracion
 -- Presiona G para abrir/cerrar.
 -- ============================================
 
@@ -29,13 +29,14 @@ do
     end
     local playerGui = player:WaitForChild("PlayerGui")
 
-    local GREEN_TEXT = Color3.fromRGB(16, 128, 64)
     local GREEN_ACCENT = Color3.fromRGB(34, 197, 94)
     local WHITE_BG = Color3.fromRGB(255, 255, 255)
     local RED_ACCENT = Color3.fromRGB(220, 38, 38)
+    local RED_BRIGHT = Color3.fromRGB(239, 68, 68)
     local RED_DARK = Color3.fromRGB(69, 10, 14)
-    local GOLD_METALLIC = Color3.fromRGB(228, 175, 38)
+    local GOLD_METALLIC = Color3.fromRGB(245, 196, 56)
     local GOLD_METALLIC_DARK = Color3.fromRGB(62, 42, 6)
+    local GLASS_SILVER = Color3.fromRGB(226, 236, 248)
 
     local function isSessionActive()
         return env.DEADPOOL_HUB_SESSION == sessionId
@@ -45,7 +46,7 @@ do
     end
 
     local okMain, errMain = pcall(function()
-        -- Bloqueo por juego (bypass activo para evitar kick antes de la intro)
+        -- Bloqueo por juego (bypass activo para evitar kick)
         local ALLOWED_PLACE_IDS, ALLOWED_GAME_IDS = {}, {}
         local BYPASS_KICK_FOR_DEBUG = true
         local function matchesBlockSpinName(name)
@@ -70,225 +71,6 @@ do
             cleanupHub()
             pcall(function() player:Kick("Error 267: SCRIPT BLOCK SPIN") end)
             return
-        end
-
-        -- INTRO
-        local function createGraffitiWord(parent, text, yScale, heightPx, strokeColor, gradColors)
-            local holder = Instance.new("Frame")
-            holder.AnchorPoint = Vector2.new(0.5, 0.5)
-            holder.Position = UDim2.fromScale(0.5, yScale)
-            holder.Size = UDim2.new(0.96, 0, 0, heightPx)
-            holder.BackgroundTransparency = 1
-            holder.ClipsDescendants = true
-            holder.Parent = parent
-            local offsets = { Vector2.new(-3,-2), Vector2.new(3,-2), Vector2.new(-3,2), Vector2.new(3,2), Vector2.new(0,-4), Vector2.new(0,4) }
-            local shadowLabels = {}
-            for _, off in ipairs(offsets) do
-                local sh = Instance.new("TextLabel")
-                sh.Size = UDim2.fromScale(1, 1)
-                sh.Position = UDim2.fromOffset(off.X, off.Y)
-                sh.BackgroundTransparency = 1
-                sh.Font = Enum.Font.Arcade
-                sh.TextScaled = true
-                sh.TextColor3 = strokeColor
-                sh.TextTransparency = 1
-                sh.Text = text
-                sh.Parent = holder
-                table.insert(shadowLabels, sh)
-            end
-            local mainLbl = Instance.new("TextLabel")
-            mainLbl.Size = UDim2.fromScale(1, 1)
-            mainLbl.BackgroundTransparency = 1
-            mainLbl.Font = Enum.Font.GothamBlack
-            mainLbl.TextScaled = true
-            mainLbl.TextColor3 = WHITE_BG
-            mainLbl.TextTransparency = 1
-            mainLbl.Text = text
-            mainLbl.Parent = holder
-            local grad = Instance.new("UIGradient")
-            grad.Color = gradColors
-            grad.Rotation = 90
-            grad.Parent = mainLbl
-            return holder, mainLbl, shadowLabels, grad
-        end
-
-        local function playIntroAndPrompt()
-            local parentGui = nil
-            pcall(function() parentGui = (gethui and gethui()) or CoreGui end)
-            if not parentGui then parentGui = playerGui end
-            for _, container in ipairs({ CoreGui, playerGui, parentGui }) do
-                if container then
-                    local old = container:FindFirstChild("DEADPOOL_Intro_Gui")
-                    if old then pcall(function() old:Destroy() end) end
-                end
-            end
-            local gui = Instance.new("ScreenGui")
-            gui.Name = "DEADPOOL_Intro_Gui"
-            gui.ResetOnSpawn = false
-            gui.IgnoreGuiInset = true
-            gui.DisplayOrder = 999999
-            gui.Parent = parentGui
-            local bg = Instance.new("Frame")
-            bg.Size = UDim2.fromScale(1, 1)
-            bg.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-            bg.BorderSizePixel = 0
-            bg.Parent = gui
-            local darkGrad = ColorSequence.new({
-                ColorSequenceKeypoint.new(0.0, Color3.fromRGB(35, 36, 40)),
-                ColorSequenceKeypoint.new(0.5, Color3.fromRGB(115, 118, 126)),
-                ColorSequenceKeypoint.new(1.0, Color3.fromRGB(25, 26, 30)),
-            })
-            local chromeGrad = ColorSequence.new({
-                ColorSequenceKeypoint.new(0.0, Color3.fromRGB(45, 48, 54)),
-                ColorSequenceKeypoint.new(0.25, Color3.fromRGB(215, 220, 230)),
-                ColorSequenceKeypoint.new(0.5, WHITE_BG),
-                ColorSequenceKeypoint.new(0.75, Color3.fromRGB(120, 125, 135)),
-                ColorSequenceKeypoint.new(1.0, Color3.fromRGB(40, 42, 48)),
-            })
-            local vargasHolder, vargasMain, vargasShadows, vargasGrad = createGraffitiWord(bg, "DEADPOOL-DEV", 0.46, 92, Color3.fromRGB(12, 12, 14), darkGrad)
-
-            -- "1.0" encerrado en verde
-            local versionBadge = Instance.new("Frame")
-            versionBadge.AnchorPoint = Vector2.new(0.5, 0.5)
-            versionBadge.Position = UDim2.fromScale(0.5, 0.54)
-            versionBadge.Size = UDim2.fromOffset(88, 30)
-            versionBadge.BackgroundColor3 = Color3.fromRGB(12, 34, 21)
-            versionBadge.BackgroundTransparency = 1
-            versionBadge.Parent = bg
-            Instance.new("UICorner", versionBadge).CornerRadius = UDim.new(0, 8)
-            local versionStroke = Instance.new("UIStroke", versionBadge)
-            versionStroke.Color = GREEN_ACCENT
-            versionStroke.Thickness = 2
-            versionStroke.Transparency = 1
-            local versionLbl = Instance.new("TextLabel", versionBadge)
-            versionLbl.Size = UDim2.fromScale(1, 1)
-            versionLbl.BackgroundTransparency = 1
-            versionLbl.Font = Enum.Font.GothamBlack
-            versionLbl.TextSize = 15
-            versionLbl.TextColor3 = GREEN_ACCENT
-            versionLbl.TextTransparency = 1
-            versionLbl.Text = "1.0"
-
-            local aimHolder, aimMain, aimShadows, aimGrad = createGraffitiWord(bg, "AIMBOT", 0.44, 115, Color3.fromRGB(18, 18, 22), chromeGrad)
-            aimHolder.Visible = false
-            local subLbl = Instance.new("TextLabel")
-            subLbl.AnchorPoint = Vector2.new(0.5, 0.5)
-            subLbl.Position = UDim2.fromScale(0.5, 0.58)
-            subLbl.Size = UDim2.new(0.9, 0, 0, 32)
-            subLbl.BackgroundTransparency = 1
-            subLbl.Font = Enum.Font.GothamMedium
-            subLbl.TextSize = 18
-            subLbl.TextColor3 = GREEN_ACCENT
-            subLbl.TextTransparency = 1
-            subLbl.Text = "S I L E N T   A G G R E S S I V E"
-            subLbl.Parent = bg
-            local skipBtn = Instance.new("TextButton")
-            skipBtn.AnchorPoint = Vector2.new(1, 0)
-            skipBtn.Position = UDim2.new(1, -20, 0, 24)
-            skipBtn.Size = UDim2.fromOffset(92, 32)
-            skipBtn.BackgroundColor3 = WHITE_BG
-            skipBtn.TextColor3 = GREEN_TEXT
-            skipBtn.Font = Enum.Font.GothamBold
-            skipBtn.TextSize = 12
-            skipBtn.Text = "Saltar"
-            skipBtn.Parent = bg
-            Instance.new("UICorner", skipBtn).CornerRadius = UDim.new(0, 6)
-            local choiceBox = Instance.new("Frame")
-            choiceBox.AnchorPoint = Vector2.new(0.5, 0.5)
-            choiceBox.Position = UDim2.fromScale(0.5, 0.74)
-            choiceBox.Size = UDim2.fromOffset(330, 52)
-            choiceBox.BackgroundTransparency = 1
-            choiceBox.Visible = false
-            choiceBox.Parent = bg
-            local layout = Instance.new("UIListLayout", choiceBox)
-            layout.FillDirection = Enum.FillDirection.Horizontal
-            layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-            layout.Padding = UDim.new(0, 16)
-            local continuarBtn = Instance.new("TextButton")
-            continuarBtn.Size = UDim2.fromOffset(148, 46)
-            continuarBtn.BackgroundColor3 = GREEN_TEXT
-            continuarBtn.TextColor3 = WHITE_BG
-            continuarBtn.Font = Enum.Font.GothamBold
-            continuarBtn.TextSize = 15
-            continuarBtn.Text = "Continuar"
-            continuarBtn.Parent = choiceBox
-            Instance.new("UICorner", continuarBtn).CornerRadius = UDim.new(0, 8)
-            local cancelarBtn = Instance.new("TextButton")
-            cancelarBtn.Size = UDim2.fromOffset(148, 46)
-            cancelarBtn.BackgroundColor3 = Color3.fromRGB(185, 35, 45)
-            cancelarBtn.TextColor3 = WHITE_BG
-            cancelarBtn.Font = Enum.Font.GothamBold
-            cancelarBtn.TextSize = 15
-            cancelarBtn.Text = "Cancelar"
-            cancelarBtn.Parent = choiceBox
-            Instance.new("UICorner", cancelarBtn).CornerRadius = UDim.new(0, 8)
-            local skipped, finished = false, false
-            skipBtn.MouseButton1Click:Connect(function() skipped = true end)
-            local function setWordTransparency(mainLbl, shadows, t)
-                mainLbl.TextTransparency = t
-                for _, sh in ipairs(shadows) do sh.TextTransparency = math.clamp(t + 0.15, 0, 1) end
-            end
-            local animDone = false
-            task.spawn(function()
-                for i = 1, 12 do
-                    if skipped or finished then break end
-                    local t = 1 - (i / 12)
-                    setWordTransparency(vargasMain, vargasShadows, t)
-                    versionBadge.BackgroundTransparency = math.clamp(0.15 + t * 0.85, 0.15, 1)
-                    versionStroke.Transparency = t
-                    versionLbl.TextTransparency = t
-                    task.wait(0.08)
-                end
-                task.wait(1.2)
-                for i = 1, 10 do
-                    if skipped or finished then break end
-                    local t = i / 10
-                    setWordTransparency(vargasMain, vargasShadows, t)
-                    versionBadge.BackgroundTransparency = math.clamp(0.15 + t * 0.85, 0.15, 1)
-                    versionStroke.Transparency = t
-                    versionLbl.TextTransparency = t
-                    task.wait(0.06)
-                end
-                vargasHolder.Visible = false
-                versionBadge.Visible = false
-                if finished then return end
-                aimHolder.Visible = true
-                for i = 1, 12 do if skipped or finished then break end setWordTransparency(aimMain, aimShadows, 1 - (i / 12)) task.wait(0.07) end
-                TweenService:Create(subLbl, TweenInfo.new(0.6), { TextTransparency = 0.05 }):Play()
-                task.wait(1.8)
-                animDone = true
-            end)
-            local shimmerConn = RunService.RenderStepped:Connect(function()
-                if finished then return end
-                local offset = math.sin(os.clock() * 2.2) * 0.35
-                aimGrad.Offset = Vector2.new(offset, 0)
-                vargasGrad.Offset = Vector2.new(-offset, 0)
-            end)
-            while not animDone and not skipped do task.wait(0.05) end
-            vargasHolder.Visible = false
-            versionBadge.Visible = false
-            aimHolder.Visible = true
-            setWordTransparency(aimMain, aimShadows, 0)
-            subLbl.TextTransparency = 0.05
-            skipBtn.Visible = false
-            choiceBox.Visible = true
-            local decision = nil
-            continuarBtn.MouseButton1Click:Connect(function() decision = true end)
-            cancelarBtn.MouseButton1Click:Connect(function() decision = false end)
-            while decision == nil do task.wait(0.05) end
-            finished = true
-            if shimmerConn then shimmerConn:Disconnect() end
-            gui:Destroy()
-            return decision
-        end
-
-        if not env.DEADPOOL_INTRO_PLAYED then
-            env.DEADPOOL_INTRO_PLAYED = true
-            if not playIntroAndPrompt() then
-                env.DEADPOOL_INTRO_PLAYED = false
-                cleanupHub()
-                return
-            end
         end
 
         -- Base
@@ -333,37 +115,57 @@ do
             A = { CreateWindow = function() return { Tab = function() return { Section = function() end, Toggle = function() end, Slider = function() end, Button = function() end, Input = function() return {} end, Paragraph = function() end, Divider = function() end, Dropdown = function() end } end, ConfigManager = { CreateConfig = function() return { Register = function() end, Save = function() end, Load = function() end } end }, Notify = function() end, Toggle = function() end, SetVisible = function() end, Visible = true } end, Notify = function() end }
         end
 
+        local titleRich = 'TONI STARCK <font color="rgb(34,197,94)">[1.0]</font>'
         local B = A and A.CreateWindow and A:CreateWindow({
-            Title = "DEADPOOL-DEV [1.0]",
+            Title = titleRich,
             Icon = bgImage,
-            Author = "DEADPOOL-DEV 1.0",
-            Folder = "DEADPOOL_DEV_Configs",
+            Author = "TONI STARCK 1.0",
+            Folder = "TONI_STARCK_Configs",
             Size = UDim2.fromOffset(650, 420),
-            Theme = "Light",
+            Theme = "Dark",
+            Accent = RED_ACCENT,
             BackgroundImage = bgImage,
-            BackgroundTransparency = 0.12,
+            BackgroundTransparency = 0.14,
             Transparent = false,
             Resizable = true,
             KeyCode = Enum.KeyCode.G
         }) or { Tab = function() return { Section = function() end, Toggle = function() end, Slider = function() end, Button = function() end, Input = function() return {} end, Paragraph = function() end, Divider = function() end, Dropdown = function() end } end, ConfigManager = { CreateConfig = function() return { Register = function() end, Save = function() end, Load = function() end } end } }
 
-        if B and B.EditOpenButton then
+        local redGrad = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, RED_DARK),
+            ColorSequenceKeypoint.new(0.5, RED_ACCENT),
+            ColorSequenceKeypoint.new(1, RED_BRIGHT),
+        })
+
+        if B then
             pcall(function()
-                B:EditOpenButton({ Title = "DEADPOOL-DEV", Icon = bgImage, CornerRadius = UDim.new(0, 16), StrokeThickness = 2.5, Color = ColorSequence.new(GREEN_TEXT, GREEN_ACCENT), OnlyMobile = false, Enabled = true, Draggable = true })
-                B:Tag({ Title = "1.0", Icon = bgImage, Color = GREEN_ACCENT, Radius = 13 })
+                if B.UIElements and B.UIElements.Main then
+                    B.UIElements.Main.BackgroundColor3 = Color3.fromRGB(28, 8, 12)
+                    local mainStroke = B.UIElements.Main:FindFirstChildOfClass("UIStroke")
+                    if mainStroke then
+                        mainStroke.Color = RED_ACCENT
+                        mainStroke.Thickness = 2.2
+                    end
+                end
             end)
+            if B.EditOpenButton then
+                pcall(function()
+                    B:EditOpenButton({ Title = "TONI STARCK", Icon = bgImage, CornerRadius = UDim.new(0, 16), StrokeThickness = 2.5, Color = redGrad, OnlyMobile = false, Enabled = true, Draggable = true })
+                    B:Tag({ Title = "1.0", Icon = bgImage, Color = GREEN_ACCENT, Radius = 13 })
+                end)
+            end
         end
 
-        local D = B.ConfigManager:CreateConfig("DEADPOOLDEVConfig")
+        local D = B.ConfigManager:CreateConfig("TONISTARCKConfig")
 
         local E; pcall(function() E = Remotes:WaitForChild("Send", 5) end)
         local G, H, I, F, BallRGB, OptimizeMode = false, 150, nil, false, true, false
         local LineSilEnabled = false
         local FovShapeMode = "Hexagon"
 
-        -- FOV + LINE YINYANG GUI
+        -- FOV + LINEA DORADA Y ROJA FLUIDA (SIN CÍRCULOS)
         local fovGui = Instance.new("ScreenGui")
-        fovGui.Name = "DEADPOOL_FOV_Gui"
+        fovGui.Name = "TONI_STARCK_FOV_Gui"
         fovGui.ResetOnSpawn = false
         fovGui.IgnoreGuiInset = true
         fovGui.DisplayOrder = 9999
@@ -374,7 +176,7 @@ do
         if not z then
             J = safeDrawingNew("Circle")
             if J then
-                J.Color = Color3.fromRGB(255, 230, 0); J.Thickness = 2.2; J.NumSides = 64
+                J.Color = GOLD_METALLIC; J.Thickness = 2.2; J.NumSides = 64
                 J.Filled = false; J.Transparency = 1; J.Radius = H; J.Visible = false
             end
         else
@@ -384,7 +186,7 @@ do
             J.Parent = fovGui
             Instance.new("UICorner", J).CornerRadius = UDim.new(1, 0)
             mobileStroke = Instance.new("UIStroke", J)
-            mobileStroke.Color = Color3.fromRGB(255, 230, 0); mobileStroke.Thickness = 2.4; mobileStroke.Transparency = 0.08
+            mobileStroke.Color = GOLD_METALLIC; mobileStroke.Thickness = 2.4; mobileStroke.Transparency = 0.08
         end
 
         local hexLinesDrawing = nil
@@ -410,78 +212,51 @@ do
             end
         end
 
-        -- Línea Yin-Yang animada fluyendo
-        local YINYANG_SEGMENTS = 10
-        local lineYinYangShadow = {}
-        local lineYinYangSegs = {}
-        local lineYinYangHeadOuter, lineYinYangHeadInner = nil, nil
+        -- Línea Dorada y Roja fluida continua (sin círculos ni puntos en la punta)
+        local LINE_SEGMENTS = 18
+        local lineShadow = {}
+        local lineSegs = {}
         if hasDrawing and not z then
-            for i = 1, YINYANG_SEGMENTS do
+            for i = 1, LINE_SEGMENTS do
                 local sh = safeDrawingNew("Line")
-                if sh then sh.Color = Color3.fromRGB(12, 12, 16); sh.Thickness = 6.2; sh.Transparency = 0.65; sh.Visible = false end
-                lineYinYangShadow[i] = sh
+                if sh then sh.Color = Color3.fromRGB(24, 6, 8); sh.Thickness = 6.2; sh.Transparency = 0.55; sh.Visible = false end
+                lineShadow[i] = sh
 
                 local ln = safeDrawingNew("Line")
-                if ln then ln.Thickness = 3.2; ln.Transparency = 1; ln.Visible = false end
-                lineYinYangSegs[i] = ln
+                if ln then ln.Thickness = 3.6; ln.Transparency = 1; ln.Visible = false end
+                lineSegs[i] = ln
             end
-            lineYinYangHeadOuter = safeDrawingNew("Circle")
-            if lineYinYangHeadOuter then lineYinYangHeadOuter.Color = WHITE_BG; lineYinYangHeadOuter.Thickness = 2.2; lineYinYangHeadOuter.NumSides = 24; lineYinYangHeadOuter.Filled = false; lineYinYangHeadOuter.Radius = 8; lineYinYangHeadOuter.Transparency = 1; lineYinYangHeadOuter.Visible = false end
-            lineYinYangHeadInner = safeDrawingNew("Circle")
-            if lineYinYangHeadInner then lineYinYangHeadInner.Color = Color3.fromRGB(15, 15, 20); lineYinYangHeadInner.Thickness = 2; lineYinYangHeadInner.NumSides = 16; lineYinYangHeadInner.Filled = true; lineYinYangHeadInner.Radius = 3.5; lineYinYangHeadInner.Transparency = 1; lineYinYangHeadInner.Visible = false end
         end
 
-        local yinYangMobileHolder = Instance.new("Frame")
-        yinYangMobileHolder.Name = "DEADPOOL_YinYang_Mobile"
-        yinYangMobileHolder.Size = UDim2.fromScale(1, 1)
-        yinYangMobileHolder.BackgroundTransparency = 1
-        yinYangMobileHolder.Visible = false
-        yinYangMobileHolder.ZIndex = 20
-        yinYangMobileHolder.Parent = fovGui
+        local lineMobileHolder = Instance.new("Frame")
+        lineMobileHolder.Name = "TONI_STARCK_GoldRedLine_Mobile"
+        lineMobileHolder.Size = UDim2.fromScale(1, 1)
+        lineMobileHolder.BackgroundTransparency = 1
+        lineMobileHolder.Visible = false
+        lineMobileHolder.ZIndex = 20
+        lineMobileHolder.Parent = fovGui
 
-        local lineYinYangMobileSegs = {}
-        for i = 1, YINYANG_SEGMENTS do
+        local lineMobileSegs = {}
+        for i = 1, LINE_SEGMENTS do
             local seg = Instance.new("Frame")
             seg.AnchorPoint = Vector2.new(0.5, 0.5)
             seg.BorderSizePixel = 0
-            seg.BackgroundColor3 = (i % 2 == 0) and WHITE_BG or Color3.fromRGB(18, 18, 24)
+            seg.BackgroundColor3 = GOLD_METALLIC
             seg.ZIndex = 20
-            seg.Parent = yinYangMobileHolder
-            local st = Instance.new("UIStroke", seg)
-            st.Color = (i % 2 == 0) and Color3.fromRGB(18, 18, 24) or WHITE_BG
-            st.Thickness = 1
-            lineYinYangMobileSegs[i] = seg
+            seg.Parent = lineMobileHolder
+            lineMobileSegs[i] = seg
         end
 
-        local lineYinYangHeadMobile = Instance.new("Frame")
-        lineYinYangHeadMobile.Name = "DEADPOOL_YinYang_Head"
-        lineYinYangHeadMobile.AnchorPoint = Vector2.new(0.5, 0.5)
-        lineYinYangHeadMobile.Size = UDim2.fromOffset(16, 16)
-        lineYinYangHeadMobile.BackgroundColor3 = WHITE_BG
-        lineYinYangHeadMobile.ZIndex = 21
-        lineYinYangHeadMobile.Parent = yinYangMobileHolder
-        Instance.new("UICorner", lineYinYangHeadMobile).CornerRadius = UDim.new(1, 0)
-        local yyDot = Instance.new("Frame", lineYinYangHeadMobile)
-        yyDot.AnchorPoint = Vector2.new(0.5, 0.5)
-        yyDot.Position = UDim2.fromScale(0.5, 0.5)
-        yyDot.Size = UDim2.fromOffset(6, 6)
-        yyDot.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
-        Instance.new("UICorner", yyDot).CornerRadius = UDim.new(1, 0)
-
         local function hideLineSilVisuals()
-            for i = 1, YINYANG_SEGMENTS do
-                if lineYinYangShadow[i] then lineYinYangShadow[i].Visible = false end
-                if lineYinYangSegs[i] then lineYinYangSegs[i].Visible = false end
+            for i = 1, LINE_SEGMENTS do
+                if lineShadow[i] then lineShadow[i].Visible = false end
+                if lineSegs[i] then lineSegs[i].Visible = false end
             end
-            if lineYinYangHeadOuter then lineYinYangHeadOuter.Visible = false end
-            if lineYinYangHeadInner then lineYinYangHeadInner.Visible = false end
-            yinYangMobileHolder.Visible = false
+            lineMobileHolder.Visible = false
         end
 
         local P, TracerESP = {}, nil
-        local HideNameEnabled, SnapEnabled, snapSavedCFrame = false, false, nil
-        local InfiniteJumpEnabled, JumpBoostPower = false, 90
-        local SpeedEnabled, SpeedValue = false, 28
+        local HideNameEnabled = false
         local SpinEnabled, SpinSpeed = false, 300
         local autoPickupEnabled, autoPickupRadius = false, 30
         local meleeAuraEnabled, meleeAuraRadius = false, 10
@@ -494,10 +269,12 @@ do
         local carSnapEnabled = false
         local carSnapDepth = 65
         local carSnapFloorPart = nil
+        local carSnapFloorBox = nil
         local carSnapOriginY = nil
         local carSnapTargetY = nil
         local carSnapGuardUntil = 0
         local carSnapBoxVisible = false
+        local carSnapSavedCollide = {}
         local setCarSnapUIState = nil
         local ToggleCarSnapBox = nil
 
@@ -507,7 +284,7 @@ do
         local startVolanteV41 = nil
 
         env.DEADPOOL_HUB_WHEEL_SNAP_BUSY = function() return false end
-        env.DEADPOOL_HUB_WHEEL_IS_SNAPPED = function() return (SnapEnabled == true) or (carSnapEnabled == true) end
+        env.DEADPOOL_HUB_WHEEL_IS_SNAPPED = function() return carSnapEnabled == true end
         env.DEADPOOL_HUB_WHEEL_IN_INTERIOR = function(root) return root and root.Position.Y < 20 end
         env.DEADPOOL_HUB_WHEEL_SPIN_ACTIVE = function() return SpinEnabled == true end
 
@@ -529,14 +306,19 @@ do
             return false
         end
         local function getScreenCenter2D() return Vector2.new(y.ViewportSize.X / 2, y.ViewportSize.Y / 2) end
+        local function getHeadAimPosition(head)
+            if not head or not head:IsA("BasePart") then return nil end
+            return head.Position + Vector3.new(0, math.clamp(head.Size.Y * 0.14, 0.08, 0.35), 0)
+        end
         local function getClosestTargetToAim()
             local bestPlayer, bestDist = nil, H
             local center = getScreenCenter2D()
             for _, plr in ipairs(Players:GetPlayers()) do
                 if plr ~= r and plr.Character and isCharacterReady(plr.Character) then
                     local head = plr.Character:FindFirstChild("Head")
-                    if head and head:IsA("BasePart") and not isPlayerExcluded(plr.Name) then
-                        local screenPos, onScreen = y:WorldToViewportPoint(head.Position)
+                    local aimPos = getHeadAimPosition(head)
+                    if head and aimPos and not isPlayerExcluded(plr.Name) then
+                        local screenPos, onScreen = y:WorldToViewportPoint(aimPos)
                         if onScreen and screenPos.Z > 0 then
                             local dist = (Vector2.new(screenPos.X, screenPos.Y) - center).Magnitude
                             if dist <= bestDist then bestDist = dist; bestPlayer = plr end
@@ -555,7 +337,7 @@ do
 
         -- Números de daño flotantes
         local damageGui = Instance.new("ScreenGui")
-        damageGui.Name = "DEADPOOL_Damage_Numbers"; damageGui.ResetOnSpawn = false; damageGui.IgnoreGuiInset = true; damageGui.DisplayOrder = 100000
+        damageGui.Name = "TONI_STARCK_Damage_Numbers"; damageGui.ResetOnSpawn = false; damageGui.IgnoreGuiInset = true; damageGui.DisplayOrder = 100000
         pcall(function() damageGui.Parent = (gethui and gethui()) or CoreGui end)
         if not damageGui.Parent then damageGui.Parent = playerGui end
 
@@ -565,7 +347,7 @@ do
             if (os.clock() - lastSelfAttackAt) > 2.6 then return end
             local anchor = targetChar:FindFirstChild("Head") or targetChar:FindFirstChild("HumanoidRootPart") or targetChar:FindFirstChildWhichIsA("BasePart")
             if not anchor then return end
-            local bb = Instance.new("BillboardGui"); bb.Name = "Deadpool_Dmg_Popup"; bb.Adornee = anchor; bb.Size = UDim2.fromOffset(120, 40); bb.StudsOffsetWorldSpace = Vector3.new((math.random()-0.5)*2.2, 2.1 + math.random()*0.7, (math.random()-0.5)*1.2); bb.AlwaysOnTop = true; bb.MaxDistance = 2000; bb.Parent = damageGui
+            local bb = Instance.new("BillboardGui"); bb.Name = "ToniStarck_Dmg_Popup"; bb.Adornee = anchor; bb.Size = UDim2.fromOffset(120, 40); bb.StudsOffsetWorldSpace = Vector3.new((math.random()-0.5)*2.2, 2.1 + math.random()*0.7, (math.random()-0.5)*1.2); bb.AlwaysOnTop = true; bb.MaxDistance = 2000; bb.Parent = damageGui
             local lbl = Instance.new("TextLabel"); lbl.Size = UDim2.fromScale(1, 1); lbl.BackgroundTransparency = 1; lbl.Font = Enum.Font.GothamBlack; lbl.TextScaled = true; lbl.TextColor3 = GOLD_METALLIC; lbl.Text = "-" .. tostring(math.max(1, math.floor(amount + 0.5))); lbl.Parent = bb
             local grad = Instance.new("UIGradient"); grad.Color = ColorSequence.new({ ColorSequenceKeypoint.new(0.0, Color3.fromRGB(140, 96, 14)), ColorSequenceKeypoint.new(0.35, Color3.fromRGB(255, 232, 130)), ColorSequenceKeypoint.new(0.6, Color3.fromRGB(212, 158, 28)), ColorSequenceKeypoint.new(1.0, Color3.fromRGB(115, 76, 10)) }); grad.Rotation = 90; grad.Parent = lbl
             local stroke = Instance.new("UIStroke"); stroke.Color = GOLD_METALLIC_DARK; stroke.Thickness = 2.4; stroke.Parent = lbl
@@ -622,7 +404,7 @@ do
             local distance = (targetPos - fromPos).Magnitude
             if distance < 0.1 then return end
             local linePart = Instance.new("Part")
-            linePart.Name = "DEADPOOL_BallRGB_Line"; linePart.Anchored = true; linePart.CanCollide = false; linePart.Material = Enum.Material.Neon; linePart.Color = Color3.fromRGB(255, 25, 25); linePart.Transparency = 0.05; linePart.Size = Vector3.new(0.08, 0.08, distance); linePart.CFrame = CFrame.new(fromPos, targetPos) * CFrame.new(0, 0, -distance / 2); linePart.Parent = Workspace
+            linePart.Name = "TONI_STARCK_BallRGB_Line"; linePart.Anchored = true; linePart.CanCollide = false; linePart.Material = Enum.Material.Neon; linePart.Color = Color3.fromRGB(255, 25, 25); linePart.Transparency = 0.05; linePart.Size = Vector3.new(0.08, 0.08, distance); linePart.CFrame = CFrame.new(fromPos, targetPos) * CFrame.new(0, 0, -distance / 2); linePart.Parent = Workspace
             TweenService:Create(linePart, TweenInfo.new(OptimizeMode and 0.16 or 0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Transparency = 1 }):Play()
             Debris:AddItem(linePart, 0.32)
         end
@@ -635,41 +417,155 @@ do
             end
         end
 
-        -- SILENT AIM ORIGINAL (INTACTO)
+        -- SILENT AIM FULL CABEZA (CORREGIDO + CONTADOR DE TIROS)
+        local shotCounter = 0
+        local lastRewrittenClock = 0
+        local silentDebugOnce = true
+
+        local function getShotVolleyInfo(rawHits)
+            if type(rawHits) ~= "table" then
+                return 1, false
+            end
+            if type(rawHits[1]) == "table" then
+                return math.max(1, #rawHits[1]), true
+            end
+            return math.max(1, #rawHits), false
+        end
+
+        local function buildHitEntry(targetHead, aimPos, originPos, existingEntry)
+            local normalVec = (originPos - aimPos).Magnitude > 0.01
+                and (originPos - aimPos).Unit
+                or Vector3.new(0, 1, 0)
+
+            if type(existingEntry) == "table" then
+                local copy = table.clone(existingEntry)
+                copy.Instance = targetHead
+                copy.Part = existingEntry.Part and targetHead or nil
+                copy.Normal = normalVec
+                copy.Position = aimPos
+                copy.Distance = (aimPos - originPos).Magnitude
+                return copy
+            end
+
+            return {
+                Instance = targetHead,
+                Normal = normalVec,
+                Position = aimPos,
+                Distance = (aimPos - originPos).Magnitude
+            }
+        end
+
+        local function rewriteShootArgs(args)
+            if type(args) ~= "table" or args[2] ~= "shoot_gun" then
+                return args
+            end
+
+            local now = os.clock()
+            if (now - lastRewrittenClock) < 0.002 then
+                return args
+            end
+            lastRewrittenClock = now
+
+            shotCounter += 1
+            markSelfAttack()
+
+            if silentDebugOnce then
+                silentDebugOnce = false
+                pcall(function()
+                    print(string.format(
+                        "[TONI_SILENT] Tiro #%d | a1=%s | a3=%s | a4=%s | a5=%s",
+                        shotCounter,
+                        typeof(args[1]),
+                        typeof(args[3]),
+                        typeof(args[4]),
+                        typeof(args[5])
+                    ))
+                end)
+            end
+
+            local char = r.Character
+            local head = char and char:FindFirstChild("Head")
+            local originPos = (head and head.Position) or (u and u.Position) or Vector3.zero
+
+            local volleyCount, isNestedVolley = getShotVolleyInfo(args[5])
+            local endPos = nil
+
+            local shotTarget = F and getClosestTargetToAim() or nil
+            I = shotTarget
+
+            if shotTarget and shotTarget.Character and isCharacterReady(shotTarget.Character) then
+                local targetHead = shotTarget.Character:FindFirstChild("Head")
+                local aimPos = getHeadAimPosition(targetHead)
+                if targetHead and aimPos then
+                    local shotOrigin = (typeof(args[4]) == "CFrame") and args[4].Position or originPos
+                    args[4] = CFrame.new(shotOrigin, aimPos)
+
+                    if isNestedVolley then
+                        local srcBucket = args[5][1]
+                        local hits = {}
+                        for i = 1, volleyCount do
+                            hits[i] = buildHitEntry(targetHead, aimPos, shotOrigin, srcBucket[i])
+                        end
+                        local newHitsOuter = table.clone(args[5])
+                        newHitsOuter[1] = hits
+                        args[5] = newHitsOuter
+                    else
+                        local hits = {}
+                        for i = 1, volleyCount do
+                            hits[i] = buildHitEntry(targetHead, aimPos, shotOrigin, type(args[5]) == "table" and args[5][i] or nil)
+                        end
+                        args[5] = hits
+                    end
+                    endPos = aimPos
+                end
+            end
+
+            if not endPos then
+                local shotCF = args[4]
+                endPos = (typeof(shotCF) == "CFrame")
+                    and (shotCF.Position + shotCF.LookVector * 500)
+                    or (originPos + y.CFrame.LookVector * 500)
+            end
+
+            spawnShotVolley(originPos, endPos, volleyCount)
+            return args
+        end
+
+        local hookedFireServer = false
         if E and E.FireServer and type(hookfunction) == "function" then
             local origFireServer
-            pcall(function()
+            local okHook = pcall(function()
                 origFireServer = hookfunction(E.FireServer, function(remote, ...)
-                    if remote ~= E then return origFireServer(remote, ...) end
+                    if remote ~= E then
+                        return origFireServer(remote, ...)
+                    end
                     local action = select(2, ...)
                     if action == "shoot_gun" then
-                        local args = { ... }
-                        markSelfAttack()
-                        local char = r.Character
-                        local head = char and char:FindFirstChild("Head")
-                        local originPos = (head and head.Position) or (u and u.Position) or Vector3.zero
-                        local volleyCount = (type(args[5]) == "table" and type(args[5][1]) == "table") and math.max(1, #args[5][1]) or 1
-                        local endPos
-                        local shotTarget = F and getClosestTargetToAim() or nil
-                        I = shotTarget
-                        if shotTarget and shotTarget.Character and isCharacterReady(shotTarget.Character) then
-                            local targetHead = shotTarget.Character:FindFirstChild("Head")
-                            if targetHead and targetHead:IsA("BasePart") then
-                                args[4] = CFrame.new(originPos, targetHead.Position)
-                                args[5] = { [1] = { [1] = { Instance = targetHead, Normal = Vector3.new(0,1,0), Position = targetHead.Position } } }
-                                endPos = targetHead.Position
-                            end
-                        end
-                        if not endPos then
-                            local shotCF = args[4]
-                            endPos = (typeof(shotCF) == "CFrame") and (shotCF.Position + shotCF.LookVector * 500) or (originPos + y.CFrame.LookVector * 500)
-                        end
-                        spawnShotVolley(originPos, endPos, volleyCount)
+                        local args = rewriteShootArgs({ ... })
                         return origFireServer(remote, table.unpack(args))
                     elseif action == "melee_hit" or action == "punch" then
                         markSelfAttack()
                     end
                     return origFireServer(remote, ...)
+                end)
+            end)
+            hookedFireServer = okHook and (origFireServer ~= nil)
+        end
+
+        if not hookedFireServer and type(hookmetamethod) == "function" and type(getnamecallmethod) == "function" then
+            local origNamecall
+            pcall(function()
+                origNamecall = hookmetamethod(game, "__namecall", function(self, ...)
+                    if self == E and getnamecallmethod() == "FireServer" then
+                        local action = select(2, ...)
+                        if action == "shoot_gun" then
+                            local args = rewriteShootArgs({ ... })
+                            return origNamecall(self, table.unpack(args))
+                        elseif action == "melee_hit" or action == "punch" then
+                            markSelfAttack()
+                        end
+                    end
+                    return origNamecall(self, ...)
                 end)
             end)
         end
@@ -743,7 +639,7 @@ do
         end)
 
         -- CHARACTER HELPERS
-        local originalWalkSpeed, jumpConnection, spinConnection, snapAnchorPart = nil, nil, nil, nil
+        local spinConnection = nil
         local function applyHideName(state)
             local hidden = (state == nil) and HideNameEnabled or (state == true)
             pcall(function()
@@ -753,48 +649,7 @@ do
                 if lbl and lbl:IsA("TextLabel") then lbl.Visible = not hidden end
             end)
         end
-        local function removeSnapPlatform()
-            if snapAnchorPart then pcall(function() snapAnchorPart:Destroy() end) snapAnchorPart = nil end
-        end
-        local function applySnap(state)
-            SnapEnabled = (state == true)
-            local root = r.Character and r.Character:FindFirstChild("HumanoidRootPart"); if not root then return end
-            if SnapEnabled then
-                snapSavedCFrame = snapSavedCFrame or root.CFrame
-                local downCF = snapSavedCFrame * CFrame.new(0, -100, 0)
-                root.AssemblyLinearVelocity = Vector3.zero; root.AssemblyAngularVelocity = Vector3.zero; root.CFrame = downCF
-                removeSnapPlatform()
-                local pad = Instance.new("Part"); pad.Name = "DEADPOOL_SnapPad"; pad.Size = Vector3.new(12, 1, 12); pad.CFrame = downCF * CFrame.new(0, -3.5, 0); pad.Anchored = true; pad.CanCollide = true; pad.Transparency = 1; pad.Parent = Workspace; snapAnchorPart = pad
-            else
-                removeSnapPlatform()
-                if snapSavedCFrame then root.AssemblyLinearVelocity = Vector3.zero; root.AssemblyAngularVelocity = Vector3.zero; root.CFrame = snapSavedCFrame; snapSavedCFrame = nil end
-            end
-        end
-        local function setupInfiniteJump()
-            if jumpConnection then jumpConnection:Disconnect() jumpConnection = nil end
-            if InfiniteJumpEnabled then
-                jumpConnection = UserInputService.JumpRequest:Connect(function()
-                    if not isSessionActive() then return end
-                    local char = r.Character; local hum = char and char:FindFirstChildOfClass("Humanoid"); local root = char and char:FindFirstChild("HumanoidRootPart")
-                    if hum and root then hum:ChangeState(Enum.HumanoidStateType.Jumping); root.AssemblyLinearVelocity = Vector3.new(root.AssemblyLinearVelocity.X, math.max(root.AssemblyLinearVelocity.Y, JumpBoostPower), root.AssemblyLinearVelocity.Z) end
-                end)
-            end
-        end
-        local function setSpeedValue(newSpeed)
-            local num = tonumber(newSpeed); if not num then return end
-            SpeedValue = math.clamp(math.floor(num), 1, 200)
-            if SpeedEnabled then local hum = r.Character and r.Character:FindFirstChildOfClass("Humanoid"); if hum then originalWalkSpeed = originalWalkSpeed or hum.WalkSpeed; hum.WalkSpeed = SpeedValue end end
-        end
-        local function applySpeed()
-            local hum = r.Character and r.Character:FindFirstChildOfClass("Humanoid"); if not hum then return end
-            if SpeedEnabled then originalWalkSpeed = originalWalkSpeed or hum.WalkSpeed; hum.WalkSpeed = SpeedValue
-            elseif originalWalkSpeed ~= nil then hum.WalkSpeed = originalWalkSpeed; originalWalkSpeed = nil end
-        end
-        RunService.Heartbeat:Connect(function()
-            if not isSessionActive() or not SpeedEnabled then return end
-            local hum = r.Character and r.Character:FindFirstChildOfClass("Humanoid")
-            if hum and hum.WalkSpeed ~= SpeedValue then hum.WalkSpeed = SpeedValue end
-        end)
+
         local function setupSpin()
             if spinConnection then spinConnection:Disconnect() spinConnection = nil end
             if SpinEnabled then
@@ -808,15 +663,12 @@ do
         r.CharacterAdded:Connect(function(newChar)
             if not isSessionActive() then return end
             s = newChar; u = newChar:WaitForChild("HumanoidRootPart")
-            removeSnapPlatform(); snapSavedCFrame = nil; SnapEnabled = false
-            task.wait(0.4); originalWalkSpeed = nil
+            task.wait(0.4)
             if HideNameEnabled then applyHideName(true) end
-            if InfiniteJumpEnabled then setupInfiniteJump() end
-            if SpeedEnabled then applySpeed() end
             if SpinEnabled then setupSpin() end
         end)
 
-        -- RENDERING FOV HEX MULTICOLOR + LINE YINYANG ANIMADA
+        -- RENDERING FOV HEX MULTICOLOR + LINEA DORADA Y ROJA FLUIDA
         local function updateHexMobile(center, radius, clockT)
             local verts = {}
             for i = 0, 5 do local ang = math.rad(i * 60 - 90); verts[i + 1] = Vector2.new(center.X + math.cos(ang) * radius, center.Y + math.sin(ang) * radius) end
@@ -854,9 +706,11 @@ do
 
                 local showLineSil = false
                 if LineSilEnabled and closest and closest.Character then
-                    local targetHead = closest.Character:FindFirstChild("Head"); local chestWorld = getLocalChestPosition()
-                    if targetHead and targetHead:IsA("BasePart") and chestWorld then
-                        local fromScreen, fromOn = y:WorldToViewportPoint(chestWorld); local headScreen, headOn = y:WorldToViewportPoint(targetHead.Position)
+                    local targetHead = closest.Character:FindFirstChild("Head")
+                    local aimWorld = getHeadAimPosition(targetHead)
+                    local chestWorld = getLocalChestPosition()
+                    if targetHead and aimWorld and chestWorld then
+                        local fromScreen, fromOn = y:WorldToViewportPoint(chestWorld); local headScreen, headOn = y:WorldToViewportPoint(aimWorld)
                         if headOn and headScreen.Z > 0 then
                             local rawFrom = fromOn and Vector2.new(fromScreen.X, fromScreen.Y) or Vector2.new(center.X, y.ViewportSize.Y * 0.82)
                             local rawTo = Vector2.new(headScreen.X, headScreen.Y)
@@ -866,21 +720,380 @@ do
 
                             local dir = smoothTo - smoothFrom
                             local perp = (dir.Magnitude > 1) and Vector2.new(-dir.Y, dir.X).Unit or Vector2.zero
-                            local flow = nowClock * 4.5
+                            local flow = nowClock * 7.5
                             local prevPt = smoothFrom
 
                             if not z then
-                                for i = 1, YINYANG_SEGMENTS do
-                                    local t = i / YINYANG_SEGMENTS
-                                    local wave = math.sin((t * math.pi * 2) - flow) * 5.2
+                                for i = 1, LINE_SEGMENTS do
+                                    local t = i / LINE_SEGMENTS
+                                    local wave = math.sin((t * math.pi * 3) - flow) * 3.8
                                     local curPt = smoothFrom:Lerp(smoothTo, t) + perp * wave
-                                    local phase = math.floor(((t * YINYANG_SEGMENTS) + flow * 1.4)) % 2
-                                    local col = (phase == 0) and WHITE_BG or Color3.fromRGB(16, 16, 22)
-                                    local sh = lineYinYangShadow[i]
+                                    local blend = (math.sin((t * math.pi * 4) - flow * 1.35) + 1) * 0.5
+                                    local col = RED_BRIGHT:Lerp(GOLD_METALLIC, blend)
+                                    local sh = lineShadow[i]
                                     if sh then sh.From = prevPt; sh.To = curPt; sh.Visible = true end
-                                    local ln = lineYinYangSegs[i]
+                                    local ln = lineSegs[i]
                                     if ln then ln.From = prevPt; ln.To = curPt; ln.Color = col; ln.Visible = true end
                                     prevPt = curPt
                                 end
-                
-... (Restantes: 91 KB)
+                            else
+                                lineMobileHolder.Visible = true
+                                for i = 1, LINE_SEGMENTS do
+                                    local t = i / LINE_SEGMENTS
+                                    local wave = math.sin((t * math.pi * 3) - flow) * 3.8
+                                    local curPt = smoothFrom:Lerp(smoothTo, t) + perp * wave
+                                    local seg = lineMobileSegs[i]
+                                    if seg then
+                                        local delta = curPt - prevPt
+                                        seg.Size = UDim2.fromOffset(math.max(2, delta.Magnitude), 3.4)
+                                        seg.Position = UDim2.fromOffset((prevPt.X + curPt.X) * 0.5, (prevPt.Y + curPt.Y) * 0.5)
+                                        seg.Rotation = math.deg(math.atan2(delta.Y, delta.X))
+                                        local blend = (math.sin((t * math.pi * 4) - flow * 1.35) + 1) * 0.5
+                                        seg.BackgroundColor3 = RED_BRIGHT:Lerp(GOLD_METALLIC, blend)
+                                    end
+                                    prevPt = curPt
+                                end
+                            end
+                        end
+                    end
+                end
+                if not showLineSil then smoothFrom, smoothTo = nil, nil; hideLineSilVisuals() end
+
+                local showDiamond = false
+                if closest and closest.Character and hasDrawing and not OptimizeMode then
+                    local head = closest.Character:FindFirstChild("Head")
+                    if head then
+                        local headScreen, headOnScreen = y:WorldToViewportPoint(head.Position)
+                        if headOnScreen and headScreen.Z > 0 then
+                            showDiamond = true
+                            if not TracerESP then TracerESP = {}; for idx = 1, 4 do TracerESP[idx] = safeDrawingNew("Line") end end
+                            local pTo = Vector2.new(headScreen.X, headScreen.Y)
+                            local topPt = y:WorldToViewportPoint(head.Position + Vector3.new(0, 0.5, 0)); local botPt = y:WorldToViewportPoint(head.Position - Vector3.new(0, 0.5, 0))
+                            local radius = math.clamp((topPt - botPt).Magnitude / 2, 8, 25)
+                            local pts = { { Vector2.new(pTo.X, pTo.Y - radius), Vector2.new(pTo.X + radius, pTo.Y) }, { Vector2.new(pTo.X + radius, pTo.Y), Vector2.new(pTo.X, pTo.Y + radius) }, { Vector2.new(pTo.X, pTo.Y + radius), Vector2.new(pTo.X - radius, pTo.Y) }, { Vector2.new(pTo.X - radius, pTo.Y), Vector2.new(pTo.X, pTo.Y - radius) } }
+                            for idx = 1, 4 do local line = TracerESP[idx]; if line then line.From, line.To = pts[idx][1], pts[idx][2]; line.Color = rainbowColor; line.Thickness = 1.6; line.Visible = true end end
+                        end
+                    end
+                end
+                if not showDiamond and TracerESP then for idx = 1, 4 do if TracerESP[idx] then TracerESP[idx].Visible = false end end end
+            end)
+        end)
+
+        -- CUADRO SNAP VEHÍCULO
+        local snapGui = Instance.new("ScreenGui"); snapGui.Name = "TONI_STARCK_Vehicle_Snap_Gui"; snapGui.ResetOnSpawn = false; snapGui.IgnoreGuiInset = true; snapGui.DisplayOrder = 100010
+        pcall(function() snapGui.Parent = (gethui and gethui()) or CoreGui end); if not snapGui.Parent then snapGui.Parent = playerGui end
+
+        local snapBox = Instance.new("Frame"); snapBox.Name = "SnapCard"; snapBox.Position = UDim2.fromOffset(14, 14); snapBox.Size = UDim2.fromOffset(198, 92); snapBox.BackgroundColor3 = WHITE_BG; snapBox.BorderSizePixel = 0; snapBox.ClipsDescendants = true; snapBox.Visible = false; snapBox.Parent = snapGui
+        Instance.new("UICorner", snapBox).CornerRadius = UDim.new(0, 10)
+        local snapStroke = Instance.new("UIStroke", snapBox); snapStroke.Color = RED_ACCENT; snapStroke.Thickness = 2
+
+        local snowHolder = Instance.new("Frame", snapBox); snowHolder.Size = UDim2.fromScale(1, 1); snowHolder.BackgroundTransparency = 1; snowHolder.ZIndex = 1
+        local flakes = {}
+        for i = 1, 16 do
+            local fl = Instance.new("Frame", snowHolder); local sz = math.random(2, 4)
+            fl.Size = UDim2.fromOffset(sz, sz); fl.Position = UDim2.fromOffset(math.random(4, 192), math.random(4, 88)); fl.BackgroundColor3 = Color3.fromRGB(254, 202, 202); fl.BackgroundTransparency = 0.25; fl.BorderSizePixel = 0; fl.ZIndex = 1
+            Instance.new("UICorner", fl).CornerRadius = UDim.new(1, 0)
+            table.insert(flakes, { obj = fl, speed = math.random(14, 34), drift = (math.random() - 0.5) * 14 })
+        end
+        RunService.RenderStepped:Connect(function(dt)
+            if not isSessionActive() or not snapBox.Visible then return end
+            for _, f in ipairs(flakes) do
+                local p = f.obj.Position; local nx = p.X.Offset + f.drift * dt; local ny = p.Y.Offset + f.speed * dt
+                if ny > 94 then ny = -4; nx = math.random(4, 192) end
+                if nx < 0 then nx = 194 elseif nx > 196 then nx = 2 end
+                f.obj.Position = UDim2.fromOffset(nx, ny)
+            end
+        end)
+
+        local snapTitle = Instance.new("TextLabel", snapBox); snapTitle.Position = UDim2.fromOffset(8, 4); snapTitle.Size = UDim2.fromOffset(130, 18); snapTitle.BackgroundTransparency = 1; snapTitle.Font = Enum.Font.GothamBlack; snapTitle.TextSize = 12; snapTitle.TextXAlignment = Enum.TextXAlignment.Left; snapTitle.TextColor3 = RED_ACCENT; snapTitle.Text = "SNAP"; snapTitle.ZIndex = 3
+        local closeSnapBtn = Instance.new("TextButton", snapBox); closeSnapBtn.Position = UDim2.new(1, -24, 0, 4); closeSnapBtn.Size = UDim2.fromOffset(18, 18); closeSnapBtn.BackgroundColor3 = WHITE_BG; closeSnapBtn.TextColor3 = RED_ACCENT; closeSnapBtn.Font = Enum.Font.GothamBold; closeSnapBtn.TextSize = 12; closeSnapBtn.Text = "X"; closeSnapBtn.ZIndex = 4; Instance.new("UICorner", closeSnapBtn).CornerRadius = UDim.new(0, 4); Instance.new("UIStroke", closeSnapBtn).Color = RED_ACCENT
+        local depthLabel = Instance.new("TextLabel", snapBox); depthLabel.Position = UDim2.fromOffset(8, 24); depthLabel.Size = UDim2.fromOffset(182, 14); depthLabel.BackgroundTransparency = 1; depthLabel.Font = Enum.Font.GothamBold; depthLabel.TextSize = 10; depthLabel.TextXAlignment = Enum.TextXAlignment.Left; depthLabel.TextColor3 = RED_ACCENT; depthLabel.Text = "Bajar: " .. tostring(carSnapDepth) .. " studs"; depthLabel.ZIndex = 3
+        local barBg = Instance.new("Frame", snapBox); barBg.Position = UDim2.fromOffset(8, 41); barBg.Size = UDim2.fromOffset(182, 12); barBg.BackgroundColor3 = Color3.fromRGB(254, 226, 226); barBg.BorderSizePixel = 0; barBg.ZIndex = 3; Instance.new("UICorner", barBg).CornerRadius = UDim.new(1, 0)
+        local barFill = Instance.new("Frame", barBg); barFill.Size = UDim2.fromScale(math.clamp((carSnapDepth - 10) / 140, 0, 1), 1); barFill.BackgroundColor3 = RED_ACCENT; barFill.BorderSizePixel = 0; barFill.ZIndex = 4; Instance.new("UICorner", barFill).CornerRadius = UDim.new(1, 0)
+
+        local function getCurrentVehicleRoot()
+            local hum = r.Character and r.Character:FindFirstChildOfClass("Humanoid"); local seat = hum and hum.SeatPart
+            if not seat or not seat:IsA("BasePart") then return nil, nil, nil end
+            local root = seat.AssemblyRootPart or seat
+            if root:IsDescendantOf(r.Character) then root = seat end
+            local model = seat:FindFirstAncestorOfClass("Model")
+            if model == r.Character then model = nil end
+            return seat, root, model
+        end
+
+        local function restoreCarSnapCollisions()
+            for part, prev in pairs(carSnapSavedCollide) do
+                if part and part.Parent then pcall(function() part.CanCollide = prev end) end
+                carSnapSavedCollide[part] = nil
+            end
+        end
+        local function applyCarSnapCollisions(seat, model)
+            if not model then return end
+            for _, d in ipairs(model:GetDescendants()) do
+                if d:IsA("BasePart") and d ~= seat then
+                    if carSnapSavedCollide[d] == nil then carSnapSavedCollide[d] = d.CanCollide end
+                    d.CanCollide = false
+                end
+            end
+        end
+
+        local function setCarSnapDepth(newDepth)
+            carSnapDepth = math.clamp(math.floor(tonumber(newDepth) or 65), 10, 150)
+            barFill.Size = UDim2.fromScale((carSnapDepth - 10) / 140, 1)
+            depthLabel.Text = "Bajar: " .. tostring(carSnapDepth) .. " studs"
+            if carSnapEnabled and carSnapOriginY then
+                carSnapTargetY = carSnapOriginY - carSnapDepth
+                local seat, root = getCurrentVehicleRoot()
+                if seat and root and not root.Anchored then
+                    local flatLook = Vector3.new(seat.CFrame.LookVector.X, 0, seat.CFrame.LookVector.Z)
+                    if flatLook.Magnitude < 0.01 then flatLook = Vector3.new(0, 0, -1) end
+                    local pos = Vector3.new(root.Position.X, carSnapTargetY, root.Position.Z)
+                    root.AssemblyLinearVelocity = Vector3.new(root.AssemblyLinearVelocity.X, 0, root.AssemblyLinearVelocity.Z)
+                    root.AssemblyAngularVelocity = Vector3.zero
+                    root.CFrame = CFrame.lookAt(pos, pos + flatLook.Unit, Vector3.yAxis)
+                end
+            end
+        end
+
+        local barDragging = false
+        local function updateBarFromX(xPos)
+            local ratio = math.clamp((xPos - barBg.AbsolutePosition.X) / math.max(1, barBg.AbsoluteSize.X), 0, 1)
+            setCarSnapDepth(10 + ratio * 140)
+        end
+        barBg.InputBegan:Connect(function(inp)
+            if inp.UserInputType == Enum.UserInputType.MouseButton1 or inp.UserInputType == Enum.UserInputType.Touch then barDragging = true; updateBarFromX(inp.Position.X) end
+        end)
+        UserInputService.InputChanged:Connect(function(inp)
+            if barDragging and (inp.UserInputType == Enum.UserInputType.MouseMovement or inp.UserInputType == Enum.UserInputType.Touch) then updateBarFromX(inp.Position.X) end
+        end)
+        UserInputService.InputEnded:Connect(function(inp)
+            if inp.UserInputType == Enum.UserInputType.MouseButton1 or inp.UserInputType == Enum.UserInputType.Touch then barDragging = false end
+        end)
+
+        local toggleSnapCardBtn = Instance.new("TextButton", snapBox); toggleSnapCardBtn.Position = UDim2.fromOffset(8, 59); toggleSnapCardBtn.Size = UDim2.fromOffset(182, 25); toggleSnapCardBtn.BackgroundColor3 = RED_ACCENT; toggleSnapCardBtn.TextColor3 = WHITE_BG; toggleSnapCardBtn.Font = Enum.Font.GothamBold; toggleSnapCardBtn.TextSize = 11; toggleSnapCardBtn.Text = "Activar Snap"; toggleSnapCardBtn.ZIndex = 4; Instance.new("UICorner", toggleSnapCardBtn).CornerRadius = UDim.new(0, 6)
+
+        local function destroyCarSnapFloor()
+            if carSnapFloorBox then pcall(function() carSnapFloorBox:Destroy() end) carSnapFloorBox = nil end
+            if carSnapFloorPart then pcall(function() carSnapFloorPart:Destroy() end) carSnapFloorPart = nil end
+        end
+        local function ensureCarSnapFloor(posX, targetY, posZ)
+            if not carSnapFloorPart or not carSnapFloorPart.Parent then
+                local floor = Instance.new("Part")
+                floor.Name = "TONI_STARCK_SnapCar_Floor"
+                floor.Anchored = true
+                floor.CanCollide = true
+                floor.Material = Enum.Material.Glass
+                floor.Color = GLASS_SILVER
+                floor.Transparency = 0.92
+                floor.Size = Vector3.new(260, 4, 260)
+                floor.Parent = Workspace
+                carSnapFloorPart = floor
+
+                local box = Instance.new("SelectionBox")
+                box.Name = "TONI_STARCK_SnapCar_Box"
+                box.Adornee = floor
+                box.Color3 = GLASS_SILVER
+                box.LineThickness = 0.03
+                box.SurfaceTransparency = 1
+                box.Parent = floor
+                carSnapFloorBox = box
+            end
+            carSnapFloorPart.Position = Vector3.new(posX, targetY - 4.4, posZ)
+        end
+
+        local function applyCarSnap(state)
+            carSnapEnabled = (state == true)
+            local seat, root, model = getCurrentVehicleRoot()
+            carSnapGuardUntil = os.clock() + 0.75
+            if carSnapEnabled then
+                if root and not root.Anchored then
+                    applyCarSnapCollisions(seat, model)
+                    carSnapOriginY = root.Position.Y
+                    carSnapTargetY = carSnapOriginY - carSnapDepth
+                    local targetPos = Vector3.new(root.Position.X, carSnapTargetY, root.Position.Z)
+                    local flatLook = seat and Vector3.new(seat.CFrame.LookVector.X, 0, seat.CFrame.LookVector.Z) or Vector3.new(0, 0, -1)
+                    if flatLook.Magnitude < 0.01 then flatLook = Vector3.new(0, 0, -1) end
+                    root.AssemblyLinearVelocity = Vector3.zero; root.AssemblyAngularVelocity = Vector3.zero
+                    root.CFrame = CFrame.lookAt(targetPos, targetPos + flatLook.Unit, Vector3.yAxis)
+                    ensureCarSnapFloor(targetPos.X, carSnapTargetY, targetPos.Z)
+                end
+            else
+                destroyCarSnapFloor()
+                restoreCarSnapCollisions()
+                if root and not root.Anchored and carSnapOriginY then
+                    local upPos = Vector3.new(root.Position.X, carSnapOriginY + 2.5, root.Position.Z)
+                    local flatLook = seat and Vector3.new(seat.CFrame.LookVector.X, 0, seat.CFrame.LookVector.Z) or Vector3.new(0, 0, -1)
+                    if flatLook.Magnitude < 0.01 then flatLook = Vector3.new(0, 0, -1) end
+                    root.AssemblyLinearVelocity = Vector3.zero; root.AssemblyAngularVelocity = Vector3.zero
+                    root.CFrame = CFrame.lookAt(upPos, upPos + flatLook.Unit, Vector3.yAxis)
+                end
+                carSnapOriginY, carSnapTargetY = nil, nil
+            end
+            if setCarSnapUIState then setCarSnapUIState() end
+        end
+        setCarSnapUIState = function()
+            snapBox.Visible = carSnapBoxVisible
+            if carSnapEnabled then toggleSnapCardBtn.Text = "Desactivar Snap"; toggleSnapCardBtn.BackgroundColor3 = GREEN_ACCENT
+            else toggleSnapCardBtn.Text = "Activar Snap"; toggleSnapCardBtn.BackgroundColor3 = RED_ACCENT end
+        end
+        toggleSnapCardBtn.MouseButton1Click:Connect(function() applyCarSnap(not carSnapEnabled) end)
+        closeSnapBtn.MouseButton1Click:Connect(function()
+            carSnapBoxVisible = false; snapBox.Visible = false
+            if carSnapEnabled then applyCarSnap(false) end
+            safeSetControl(ToggleCarSnapBox, false)
+        end)
+
+        RunService.PreSimulation:Connect(function(dt)
+            if not isSessionActive() or not carSnapEnabled then return end
+            local seat, root, model = getCurrentVehicleRoot()
+            if not seat or not root or root.Anchored then
+                destroyCarSnapFloor(); restoreCarSnapCollisions()
+                return
+            end
+            applyCarSnapCollisions(seat, model)
+            local targetY = carSnapTargetY or ((carSnapOriginY or root.Position.Y) - carSnapDepth)
+            ensureCarSnapFloor(root.Position.X, targetY, root.Position.Z)
+
+            local pos = root.Position
+            local dy = targetY - pos.Y
+            if math.abs(dy) > 0.35 then
+                local stepY = math.clamp(dy, -math.max(2.5, (dt or 0.016) * 42), math.max(2.5, (dt or 0.016) * 42))
+                local flatLook = Vector3.new(seat.CFrame.LookVector.X, 0, seat.CFrame.LookVector.Z)
+                if flatLook.Magnitude < 0.01 then flatLook = Vector3.new(0, 0, -1) end
+                local nextPos = Vector3.new(pos.X, pos.Y + stepY, pos.Z)
+                root.CFrame = CFrame.lookAt(nextPos, nextPos + flatLook.Unit, Vector3.yAxis)
+            end
+
+            local vel = root.AssemblyLinearVelocity
+            if math.abs(vel.Y) > 1.5 or os.clock() < carSnapGuardUntil then
+                root.AssemblyLinearVelocity = Vector3.new(vel.X, math.clamp(vel.Y * 0.1, -1.5, 1.5), vel.Z)
+            end
+            local ang = root.AssemblyAngularVelocity
+            root.AssemblyAngularVelocity = Vector3.new(ang.X * 0.05, math.clamp(ang.Y, -2.2, 2.2), ang.Z * 0.05)
+        end)
+
+        -- MOTOR VOLANTE V41 (TONI STARCK ROJO)
+        startVolanteV41 = function()
+            if volanteStarting then return end
+            volanteStarting = true
+            if stopVolanteV41 then pcall(stopVolanteV41) end
+
+            local MOVE_CAR_FALLBACK_SPEED = 95
+            local JOYSTICK_DIRECTION_DEADZONE_PX, JOYSTICK_DIRECTION_RELEASE_PX = 4, 2
+            local TURN_FIXED_RESPONSIVENESS, TURN_FIXED_MAX_ANGULAR_VELOCITY, TURN_MAX_PHYSICAL_LEAD = 68, 16, math.rad(95)
+            local MOVE_CAR_ACCEL_PER_SECOND, MOVE_CAR_BRAKE_DECEL_PER_SECOND, MOVE_CAR_TURN_MIN_SPEED = 150, 52, 0.42
+            local ANTI_DRIFT_SIDE_DAMPING, ANTI_DRIFT_MAX_LATERAL_ACCEL, ANTI_DRIFT_FORCE_RESPONSE = 20, 320, 36
+            local HOVER_MIN_CLEARANCE, HOVER_MAX_CLEARANCE, HOVER_DEFAULT_CLEARANCE = 0.00, 6.00, 2.00
+            local HOVER_UPDATE_INTERVAL, HOVER_SEAT_SETTLE_SECONDS = 0.05, 0.14
+            local HOVER_SPRING, HOVER_DAMPING, HOVER_FORCE_RESPONSE, HOVER_SLIDER_SMOOTHING = 73, 31, 16, 5
+            local HOVER_UP_ACCEL_LIMIT, HOVER_DOWN_ACCEL_LIMIT = 245, 110
+            local HOVER_GROUND_STEP_LIMIT, HOVER_MAX_SLOPE_EXTRA, HOVER_SLOPE_BLEND = 0.80, 0.36, 6
+
+            local hoverExtraClearance = math.clamp(tonumber(env.DEADPOOL_STICK_HOVER_HEIGHT) or HOVER_DEFAULT_CLEARANCE, HOVER_MIN_CLEARANCE, HOVER_MAX_CLEARANCE)
+            local VERTICAL_MIN, VERTICAL_MAX = 0.24, 0.86
+            local verticalSetting = math.clamp(tonumber(env.DEADPOOL_STICK_VERTICAL_SETTING) or 0.21, 0, 1)
+            local joystickYScale = math.clamp(VERTICAL_MAX - verticalSetting * (VERTICAL_MAX - VERTICAL_MIN) - 0.055, 0.22, 0.82)
+
+            local live = true
+            local carModel, carSeat, carRoot = nil, nil, nil
+            local alignmentAttachment, angularMotor, levelRootToSeat = nil, nil, nil
+            local hoverAttachment, hoverForce = nil, nil
+            local hoverInitialClearance, hoverFilteredGround = nil, nil
+            local hoverEnteredAt, hoverAccum = 0, 0
+            local hoverSmoothedAcceleration, hoverSmoothedSlopeExtra, hoverSmoothedSliderHeight = 0, 0, hoverExtraClearance
+            local hoverProbeWidth, hoverProbeLength = 2.2, 3.5
+            local hoverAssemblyForces, hoverLastAssemblySync = {}, 0
+            local wheelSuspendedLastFrame, wheelSpinWasActive = false, false
+            local moveAttachment, moveMotor, antiDriftForce = nil, nil, nil
+            local moveSpeed, brakeRampActive = MOVE_CAR_FALLBACK_SPEED, false
+            local desiredAngleUnwrapped, actualAngleUnwrapped, turnSetpointUnwrapped = 0, 0, 0
+            local lastDesiredRaw, lastActualRaw = nil, nil
+            local initialSeatForward, desiredWorldForward, gestureCameraForward = nil, nil, nil
+            local desiredAngle, hasSteered, dragging, dragInput = 0, false, false, nil
+            local dragStartPosition, moveInputActive, steeringEdgeEngaged = nil, false, false
+            local connections = {}
+
+            local wallSavedCollide, wallScanAccum = {}, 0
+            local wallParams = OverlapParams.new(); wallParams.FilterType = Enum.RaycastFilterType.Exclude; wallParams.MaxParts = 0
+            local floorWords = { "floor","ground","baseplate","terrain","road","street","sidewalk","pavement","asphalt","bridge","piso","suelo","calle","carretera","grass","sand","dirt" }
+            local doorWallWords = { "wall","door","gate","fence","barrera","puerta","muro","pared","reja","frame","hinge","porton","barrier","blocker","collider" }
+            local function isFloorPart(part)
+                if not part or not part:IsA("BasePart") then return false end
+                if part.Name == "TONI_STARCK_SnapCar_Floor" then return true end
+                if part.CFrame.UpVector:Dot(Vector3.yAxis) < 0.72 then return false end
+                local n = string.lower(part.Name)
+                for _, w in ipairs(floorWords) do if string.find(n, w, 1, true) then return true end end
+                return math.min(part.Size.X, part.Size.Z) >= 6 and part.Size.Y <= 4
+            end
+            local function isDoorOrWallPart(part)
+                if not part or not part:IsA("BasePart") or not part.CanCollide or not carRoot then return false end
+                if part.Name == "TONI_STARCK_SnapCar_Floor" then return false end
+                if isFloorPart(part) then return false end
+                local n = string.lower(part.Name)
+                for _, w in ipairs(doorWallWords) do if string.find(n, w, 1, true) then return true end end
+                local parentName = part.Parent and string.lower(part.Parent.Name) or ""
+                for _, w in ipairs(doorWallWords) do if string.find(parentName, w, 1, true) then return true end end
+                return part.Anchored and (part.Position.Y > (carRoot.Position.Y - 3.5))
+            end
+            local function restoreWallCollisions()
+                for part, prev in pairs(wallSavedCollide) do if part and part.Parent then pcall(function() part.CanCollide = prev end) end; wallSavedCollide[part] = nil end
+            end
+            local function scanPassThroughWalls()
+                if not live or not carModel or not carRoot or not carRoot.Parent then return end
+                local excl = { carModel }; if player.Character then table.insert(excl, player.Character) end
+                wallParams.FilterDescendantsInstances = excl
+                local ok, parts = pcall(function() return Workspace:GetPartBoundsInRadius(carRoot.Position, 54, wallParams) end)
+                if not ok or not parts then return end
+                local activeSet = {}
+                for _, part in ipairs(parts) do
+                    if part:IsA("BasePart") and part.CanCollide and isDoorOrWallPart(part) then
+                        if wallSavedCollide[part] == nil then wallSavedCollide[part] = true end
+                        pcall(function() part.CanCollide = false end); activeSet[part] = true
+                    end
+                end
+                for part, prev in pairs(wallSavedCollide) do if not activeSet[part] then if part and part.Parent then pcall(function() part.CanCollide = prev end) end; wallSavedCollide[part] = nil end end
+            end
+
+            local lastVel = Vector3.zero
+            local function dampenCrashImpact()
+                if not carRoot or not carRoot.Parent or carRoot.Anchored then return end
+                local v = carRoot.AssemblyLinearVelocity
+                if (v - lastVel).Magnitude > 28 or os.clock() < carSnapGuardUntil then carRoot.AssemblyLinearVelocity = lastVel:Lerp(v, 0.18); carRoot.AssemblyAngularVelocity = carRoot.AssemblyAngularVelocity * 0.12 end
+                lastVel = carRoot.AssemblyLinearVelocity
+            end
+
+            local cameraActive, cameraView, cameraProxy = false, nil, nil
+            local cameraRenderName = "TONI_JOYSTICK_NATIVE_CAMERA_" .. tostring(sessionId)
+            local cameraSteerRenderName = "TONI_CAMERA_RELATIVE_ACTIVE_STEER_" .. tostring(sessionId)
+
+            local function connect(sig, cb) local c = sig:Connect(cb); table.insert(connections, c); return c end
+            local function make(cls, props, parent) local obj = Instance.new(cls); for k, v in pairs(props) do obj[k] = v end; if parent then obj.Parent = parent end; return obj end
+
+            local accent = RED_ACCENT
+            local gui = make("ScreenGui", { Name = "TONI_DIRECTION_GUI", DisplayOrder = 215, ResetOnSpawn = false, IgnoreGuiInset = true }, playerGui)
+
+            local nativeUI = {
+                names = { steeringwheel=true, steerwheel=true, vehiclewheel=true, carwheel=true, carsteeringwheel=true, vehiclesteeringwheel=true, drivesteeringwheel=true, steeringwheelgui=true, steeringwheelbutton=true, steeringwheelframe=true, steeringframe=true, wheelgui=true, wheelpanel=true, vehiclewheelgui=true, wheelcontrol=true, wheelcontrols=true },
+                hidden = setmetatable({}, { __mode = "k" }),
+            }
+            function nativeUI.hide(obj)
+                if not obj or not obj.Parent or obj:IsDescendantOf(gui) then return end
+                if not (obj:IsA("GuiObject") or obj:IsA("LayerCollector")) then return end
+                if not nativeUI.names[string.lower(obj.Name)] or nativeUI.hidden[obj] ~= nil then return end
+                pcall(function() if obj:IsA("LayerCollector") then nativeUI.hidden[obj] = { property = "Enabled", original = obj.Enabled }; obj.Enabled = false else nativeUI.hidden[obj] = { property = "Visible", original = obj.Visible }; obj.Visible = false end end)
+            end
+            function nativeUI.hideAll() for _, obj in ipairs(playerGui:GetDescendants()) do nativeUI.hide(obj) end end
+            function nativeUI.restore() for obj, rec in pairs(nativeUI.hidden) do if obj and obj.Parent then pcall(function() obj[rec.property] = rec.original end) end; nativeUI.hidden[obj] = nil end end
+            connect(playerGui.DescendantAdded, function(obj) if carSeat and carSeat.Parent then nativeUI.hide(obj) end end)
+
+            local WHEEL_VISUAL_SCALE = 0.84
+            local ring = make("Frame", { Name = "ToniFunctionalSportWheel", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 23, joystickYScale, 0), Size = UDim2.fromOffset(164, 164), BackgroundTransparency = 1, Active = true, Visible = false }, gui)
+            make("UICorner", { CornerRadius = UDim.new(1, 0) }, ring); make("UIScale", { Name = "TONI_COMPACT_WHEEL_SCALE", Scale = WHEEL_VISUAL_SCALE }, ring)
+            local knob = make("Frame", { Name = "DirectionBall", Size = UDim2.fromOffset(66, 66), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), BackgroundColor3 = accent, BackgroundTransparency = 1, BorderSizePixel = 0, Active = true, ZIndex = 16 }, ring)
+            make("UICorner", { CornerRadius = UDim.new(1, 0) }, knob)
+
+            local wheelUI = {}
+            do
+                local wheelRed, wheelRose = Color3.fromRGB(220, 38, 38), Color3.fromRGB(254, 202, 202)
+                local function wheelCircle(parent, d, col, tr, z) local p = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(d, d), BackgroundColor3 = col, BackgroundTransparency = tr, BorderSizePixel = 0, ZIndex = z }, parent); make("UICorner", { CornerRadius = UDim.new(1, 0) }, p); return p end
+                local function whe
